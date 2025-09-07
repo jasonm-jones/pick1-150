@@ -1,0 +1,221 @@
+# NFL Eliminator Portfolio Configuration
+# filepath: /Users/jasonjones/Dev/pick1-150/config/settings.yaml
+
+# Data Sources
+data:
+  input_file: "../../ai-training/survivorgrid_week1_data.csv"
+  output_file: "../../portfolio_season_150entries.csv"
+  backup_directory: "../../data/backups"
+
+# Portfolio Structure
+portfolio:
+  total_entries: 150
+  portfolio_groups: 6
+  entries_per_group: 25
+  total_weeks: 18
+
+# Simulation Parameters
+simulation:
+  monte_carlo_runs: 10000
+  random_seed: 42
+  parallel_processing: true
+  max_workers: 4
+
+# Strategy Configuration
+strategy:
+  strategies:
+    - "conservative"
+    - "contrarian" 
+    - "balanced"
+    - "elite_preservation"
+    - "experimental"
+  
+  # Strategy distribution per group (25 entries)
+  strategy_distribution:
+    conservative: 5    # 20% - Chalk entries
+    contrarian: 6      # 24% - Contrarian plays
+    balanced: 7        # 28% - Moderate approach
+    elite_preservation: 4  # 16% - Future value focus
+    experimental: 3    # 12% - Experimental variations
+
+# Elite Teams (preserve for late season)
+elite_teams:
+  teams: ["KC", "BUF", "BAL", "SF", "PHI", "DET"]
+  preserve_until_week: 12
+  emergency_usage_ev_threshold: 2.00
+
+# Risk Tier Definitions
+risk_tiers:
+  chalk:
+    min_win_percentage: 75.0
+    min_pick_percentage: 25.0
+    min_ev: 0.95
+    
+  moderate:
+    min_win_percentage: 65.0
+    max_pick_percentage: 20.0
+    min_ev: 1.20
+    
+  contrarian:
+    min_win_percentage: 55.0
+    max_pick_percentage: 15.0
+    min_ev: 1.40
+    
+  high_risk:
+    min_win_percentage: 45.0
+    max_pick_percentage: 10.0
+    min_ev: 1.75
+
+# Portfolio Constraints
+constraints:
+  max_entries_single_team: 45  # 30% of 150 entries
+  min_teams_per_week: 4
+  max_correlation_percentage: 30.0
+  
+  # Win probability caps for spread conversion
+  min_win_probability: 15.0
+  max_win_probability: 85.0
+  spread_conversion_factor: 3.3  # Standard NFL spread-to-probability formula
+
+# Week-Specific Strategy
+week_strategy:
+  early_weeks:  # 1-4
+    range: [1, 4]
+    focus: "contrarian"
+    contrarian_weight: 0.6
+    
+  mid_early:  # 5-8
+    range: [5, 8] 
+    focus: "balanced"
+    future_value_weight: 0.3
+    
+  mid_season:  # 9-12
+    range: [9, 12]
+    focus: "moderate"
+    positioning_weight: 0.4
+    
+  late_season:  # 13-18
+    range: [13, 18]
+    focus: "elite_deployment"
+    elite_usage_weight: 0.8
+
+# Team Names Mapping
+team_names:
+  PHI: "Eagles"
+  DEN: "Broncos" 
+  WSH: "Commanders"
+  ARI: "Cardinals"
+  CIN: "Bengals"
+  JAX: "Jaguars"
+  LAR: "Rams"
+  KC: "Chiefs"
+  PIT: "Steelers"
+  NE: "Patriots"
+  GB: "Packers"
+  BAL: "Ravens"
+  SF: "49ers"
+  MIN: "Vikings"
+  TB: "Buccaneers"
+  IND: "Colts"
+  MIA: "Dolphins"
+  ATL: "Falcons"
+  CHI: "Bears"
+  SEA: "Seahawks"
+  BUF: "Bills"
+  DET: "Lions"
+  LV: "Raiders"
+  NYJ: "Jets"
+  LAC: "Chargers"
+  HOU: "Texans"
+  CAR: "Panthers"
+  CLE: "Browns"
+  NO: "Saints"
+  NYG: "Giants"
+  TEN: "Titans"
+  DAL: "Cowboys"
+
+# Success Targets
+targets:
+  primary_objectives:
+    week_12_survival_rate: 0.66  # 66% portfolio survival
+    week_16_survival_rate: 0.10  # 10% portfolio survival  
+    final_week_survival_rate: 0.02  # 2% portfolio survival
+    prize_probability: 0.20  # 20% probability of $25k+ payout
+    
+  roi_target: 3.0  # 300%+ ROI target
+
+# Logging and Output
+logging:
+  level: "INFO"
+  file: "logs/portfolio_generation.log"
+  console_output: true
+  detailed_stats: true
+
+# Pool Information
+pool_info:
+  max_participants: 1000000
+  prize_pool: 25000
+  entry_fee: 25
+  season_format: "18_week_survival"
+
+# Enhanced Survival-Focused Configuration
+survival_optimization:
+  # Minimum win probability thresholds for different periods
+  early_season_min_win_pct: 70.0    # Weeks 1-6: Be more conservative
+  mid_season_min_win_pct: 65.0      # Weeks 7-12: Moderate risk
+  late_season_min_win_pct: 75.0     # Weeks 13-18: Use elite teams
+  
+  # Survival probability targets
+  target_week_12_survival: 0.15     # 15% of entries survive to week 12
+  target_week_16_survival: 0.05     # 5% of entries survive to week 16  
+  target_season_survival: 0.02      # 2% of entries survive full season
+  
+  # Advanced strategy parameters
+  conservative_bias_multiplier: 1.5  # Bias toward higher win% teams
+  elite_team_hoarding: true         # Save best teams for weeks 13+
+  risk_budget_per_week: 0.25        # Max 25% elimination risk per week
+  
+  # Smart team usage rules
+  never_use_before_week_13: ["KC", "BUF", "BAL"]  # Ultra-elite preservation
+  save_for_playoffs: ["SF", "PHI", "DET", "GB", "MIN"] # High-value teams
+  early_season_workhorses: ["DEN", "WSH", "ARI", "CIN", "JAX"] # Use early
+
+# Enhanced Strategy Definitions  
+enhanced_strategies:
+  ultra_conservative:
+    description: "Only pick teams with 75%+ win probability"
+    min_win_threshold: 75.0
+    elite_preservation_weeks: [13, 14, 15, 16, 17, 18]
+    
+  survival_focused:
+    description: "Optimize for longest survival, not EV"
+    min_win_threshold: 70.0
+    weekly_risk_budget: 0.20
+    future_value_weight: 0.8
+    
+  smart_contrarian:
+    description: "Contrarian picks only with 65%+ win probability"
+    min_win_threshold: 65.0
+    max_ev_threshold: 1.8
+    avoid_high_risk: true
+
+# Ultra-Aggressive Survival Configuration
+ultra_survival_optimization:
+  # Even higher thresholds for deep survival
+  min_weekly_win_pct: 76.0       # Week 1-8: Very conservative  
+  mid_season_min_win_pct: 78.0   # Week 9-14: Ultra conservative
+  late_season_min_win_pct: 80.0  # Week 15-18: Only elite teams
+  
+  # Strategy to maximize 15+ week survival
+  max_risk_budget_per_week: 0.18  # Max 18% elimination risk per week
+  target_theoretical_survival: 0.05  # 5% theoretical full season survival
+  
+  # Ultra-elite team hoarding
+  never_use_before_week_15: ["KC", "BUF"]  # Save absolute best
+  never_use_before_week_13: ["BAL", "SF", "PHI"]  # Save elite
+  prefer_early: ["DEN", "WSH", "ARI"]  # Use these early when viable
+  
+  # Quality gates
+  reject_below_win_pct: 70.0      # Never pick team below 70% 
+  prefer_above_win_pct: 75.0      # Strong preference for 75%+
+  elite_threshold_win_pct: 80.0   # Elite level 80%+
